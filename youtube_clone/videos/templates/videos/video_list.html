@@ -1,0 +1,21 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>YouTube Clone</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>Videos</h1>
+    <a href="{% url 'upload_video' %}">Upload Video</a>
+    <ul>
+        {% for video in videos %}
+            <li>
+                <a href="{% url 'video_detail' pk=video.pk %}">
+                    <h2>{{ video.title }}</h2>
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
